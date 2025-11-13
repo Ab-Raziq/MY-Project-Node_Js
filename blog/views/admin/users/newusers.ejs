@@ -1,0 +1,41 @@
+<%- include('../layouts/header') %>
+<body>
+   <%- include('../layouts/menu') %>
+   <%- include('../layouts/menuvertical') %>
+    <div class="content mx-3">
+      <h1><%= title %></h1>
+      <form action="/admin/users/add" method="POST" enctype="multipart/form-data">
+          <% if (success_msg.length > 0) { %>
+            <p class="alert alert-success"><%= success_msg %></p>
+          <% } %>
+
+          <% if (error_msg.length > 0) { %>
+            <p class="alert alert-warning"><%= error_msg %></p>
+          <% } %>
+        <div class="mb-3">
+          <label>Name:</label>
+          <input type="text" name="name" class="form-control" value="<%= oldInput.name %>">
+          <% if (errors.name) { %><small class="text-danger"><%= errors.name.msg %></small><% } %>
+        </div>
+
+        <div class="mb-3">
+          <label>Email:</label>
+          <input type="email" name="email" class="form-control" value="<%= oldInput.email %>">
+          <% if (errors.email) { %><small class="text-danger"><%= errors.email.msg %></small><% } %>
+        </div>
+
+        <div class="mb-3">
+          <label>Phone:</label>
+          <input type="number" name="phone" class="form-control" value="<%= oldInput.phone %>">
+          <% if (errors.phone) { %><small class="text-danger"><%= errors.phone.msg %></small><% } %>
+        </div>
+
+        <div class="mb-3">
+          <label>Image:</label>
+          <input type="file" name="image" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add User</button>
+      </form>
+    </div>  
+</body>

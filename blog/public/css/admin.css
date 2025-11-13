@@ -1,0 +1,42 @@
+h1 {
+    margin-left: 50px !important;
+    margin-top: 30px !important;
+}
+
+h2 {
+    margin-top: 30px !important;
+}
+
+#blogtable {
+    margin-top: 40px;
+    margin-left: 32px;
+    position: absolute;
+    top: -6px;
+    left: 55px;
+}
+
+form {
+    width: 50%;
+    margin-left: 50px !important;
+}
+
+.sidebar {
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    background-color: #212529 !important;
+    color: #fff;
+    padding-top: 60px;
+}
+
+.sidebar ul li a{
+        padding: 0.8rem 1rem;
+    border-bottom: 1px solid #eeeeee4f;
+}
+
+.content {
+   margin-left: 220px !important;
+    padding: 20px;
+}

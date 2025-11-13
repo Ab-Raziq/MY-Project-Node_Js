@@ -1,0 +1,27 @@
+.container-profile {
+  width: 197px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  margin: 20px auto;
+}
+
+.profile-image img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1.5px solid #007bff; 
+  display: block;
+  margin: 0 auto;
+}
+
+ .profile-name p {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 18px;
+  color: #333;
+}

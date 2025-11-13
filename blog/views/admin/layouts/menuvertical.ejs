@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/css/sidebarstyle.css" />
+<aside class="sidebar">
+    <ul class="list-unstyled">
+        <div  class="container-profile">
+            <% if (user.image) { %>
+            <div class="mb-3 mt-3 profile-image">
+              <img src="/user/<%= user.image %>" width="200" />
+            </div>
+          <% } %>
+           <% if (user.name) { %>
+            <div class="mb-3 mt-3 profile-name">
+              <p><%= user.name %></p>
+            </div>
+          <% } %>
+        </div>
+         
+
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/blogs">Blogs</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/slides">Slides</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/users">Users</a>
+      </li>
+    </ul>
+</aside>
+

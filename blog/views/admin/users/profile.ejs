@@ -1,0 +1,87 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+  <%- include('../layouts/menuvertical') %>
+
+  <div class="content mx-3">
+    <h1 class="mb-4">Profile</h1>
+    <form action="/admin/users/profile" method="POST"
+      enctype="multipart/form-data">
+
+      <% if (success_msg.length > 0) { %>
+      <p class="alert alert-success"><%= success_msg %></p>
+     <% } %>
+
+      <% if (error_msg.length > 0) { %>
+      <p class="alert alert-warning"><%= error_msg %></p>
+      <% } %>
+
+     
+      <div class="mb-3">
+
+        <label for="name" class="form-label">Name:</label>
+        <input
+          type="text"
+          name="name"
+          id="name"
+          class="form-control"
+          value="<%= oldInput && oldInput.name ? oldInput.name : '' %>" />
+
+        <% if (errors && errors.name) { %>
+        <small class="text-danger"><%= errors.name %></small>
+        <% } %>
+
+      </div>
+      <div class="mb-3">
+
+        <label for="email" class="form-label">Email:</label>
+        <input
+          type="text"
+          name="email"
+          class="form-control"
+          id="email"
+          value="<%= oldInput && oldInput.email ? oldInput.email : '' %>">
+
+        <% if (errors && errors.email) { %>
+        <small class="text-danger"><%= errors.email %></small>
+        <% } %>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label for="phone" class="form-label">Phone:</label>
+        <input
+          type="text"
+          name="phone"
+          class="form-control"
+          id="phone"
+          value="<%= oldInput && oldInput.phone ? oldInput.phone : '' %>">
+
+        <% if (errors && errors.phone) { %>
+        <small class="text-danger"><%= errors.phone %></small>
+        <% } %>
+
+      </div>
+
+      <div class="mb-3 mt-3">
+
+        <label for="image">Upload image:</label><br>
+        <input
+          type="file"
+          name="image"
+          id="image"
+          class="form-control">
+
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit">Update Profile
+      </button>
+
+    </form>
+  </div>
+
+
+</body>

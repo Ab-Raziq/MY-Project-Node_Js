@@ -1,0 +1,47 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+
+  <%- include('../layouts/menuvertical') %>
+
+  <div class="content mx-3">
+    <h2><%= title %></h2>
+    <a href="/admin/users/add" style="text-decoration: none;">
+      <button class="btn btn-success">Add</button>
+    </a>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Email</th>
+          <th>Password</th>
+          <th>Image</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%let conten=1%>
+        <% users.forEach(user => { %>
+        <tr>
+          <td><%= conten++%></td>
+          <td><%= user.email %></td>
+          <td><%= user.password %></td>
+          <td><img src="/user/<%= user.image %>" width="100" /></td>
+          <td>
+            <a href="/admin/users/edit/<%= user._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-primary">Edit</button>
+            </a>
+            <a href="/admin/users/delete/<%= user._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-danger"
+                onclick="return confirm('Are You Sure Deleted?')">Delete</button>
+            </a>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</body>

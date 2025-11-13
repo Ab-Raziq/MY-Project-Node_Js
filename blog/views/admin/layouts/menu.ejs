@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+    <div class="container-fluid justify-content-end">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="/admin/users/changepassword">Change Password</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin/users/profile?userId=<%= user._id %>">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="/auth/logout" onclick="confirmLogout(event)">Log out</a>
+            </li>
+            
+    
+        </ul>
+    </div>
+    
+</nav>
+<script>
+  function confirmLogout(event) {
+    event.preventDefault(); 
+
+    if (confirm("Are you sure you want to log out?")) {
+      window.location.href = "/auth/logout"; 
+    }
+  }
+</script>
+ 

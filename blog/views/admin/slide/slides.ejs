@@ -1,0 +1,48 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+  <%- include('../layouts/menuvertical') %>
+  <div class="content mx-3">
+    <h2><%= title %></h2>
+    <a href="/admin/slides/add" style="text-decoration: none;">
+      <button class="btn btn-success">Add</button>
+    </a>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>text</th>
+          <th>Image</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% let count = 1; %>
+
+        <% slides.forEach(slide => { %>
+        <tr>
+          <td><%= count++ %></td>
+          <td><%= slide.title %></td>
+          <td><%= slide.text %></td>
+          <td><img src="/slide/<%= slide.image %>" width="100" /></td>
+
+          <td>
+            <a href="/admin/slides/edit/<%= slide._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-primary">Edit</button>
+            </a>
+            <a href="/admin/slides/delete/<%= slide._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-danger"
+                onclick="return confirm('Are You Sure Deleted?')">Delete</button>
+            </a>
+          </td>
+
+        </tr>
+        <% }) %>
+
+      </tbody>
+    </table>
+  </div>
+</body>

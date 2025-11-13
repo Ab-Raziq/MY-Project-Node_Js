@@ -1,0 +1,64 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    line-height: 1.6;
+  }
+  .container-fluid {
+    padding: 30px;
+  }
+  .content-box {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .content-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+
+
+  h3 {
+    color: #001aff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 3rem;
+  }
+
+
+  
+  h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .blog-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+    margin: 20px auto;
+  }
+
+  .blog-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  h5 {
+    font-size: 1.4rem;
+    margin: 15px 0;
+    line-height: 1.5;
+  }
+  .date {
+    display: block;
+    text-align: center;
+    font-size: 1.55rem;
+    color: #ff5e00;
+    margin-top: 10px;
+  }

@@ -1,0 +1,55 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+  <%- include('../layouts/menuvertical') %>
+  <div class="content mx-3">
+    <h1><%= title %></h1>
+    <form action="/admin/slides/edit/<%= slide._id %>" method="POST" enctype="multipart/form-data">
+      <% if (success_msg.length > 0) { %>
+          <p class="alert alert-success"><%= success_msg %></p>
+        <% } %>
+
+        <% if (error_msg.length > 0) { %>
+          <p class="alert alert-warning"><%= error_msg %></p>
+        <% } %>
+
+      <div class="mb-3 mt-3">
+        <label for="title">Title:</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter Title"
+          name="title"
+          id="title"
+          value="<%=oldInput.title%>">
+          <% if (errors.title) { %><small class="text-danger"><%= errors.title.msg %></small><% } %>
+      </div>
+
+      <div class="mb-3 mt-3">
+        <label for="text">Text:</label>
+        <textarea
+          type="text"
+          class="form-control"
+          placeholder="Enter Text"
+          name="text"
+          id="text"><%=oldInput.text%></textarea>
+          <% if (errors.text) { %><small class="text-danger"><%= errors.text.msg %></small><% } %>
+      </div>
+        <% if (slide.image) { %>
+          <div class="mb-3 mt-3">
+            <label>Active image:</label><br>
+            <img src="/slide/<%= slide.image %>" width="200" />
+          </div>
+        <% } %>
+
+      <div class="mb-3 mt-3">
+        <label for="image">Upload New Image:</label>
+        <input type="file" name="image" id="image" class="form-control" />
+      </div>
+    
+      <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+
+  </div>
+ 
+</body>

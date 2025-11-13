@@ -1,0 +1,64 @@
+<%- include('layouts/headerblog') %>
+
+<div class="container my-5">
+  <%- include('layouts/nav') %>
+
+  <div class="card mx-auto my-4" style="max-width: 800px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 15px;">
+    
+    <img src="/slide/<%= slide.image %>" class="card-img-top rounded-top" alt="<%= slide.title %>" style="height: 500px; object-fit: cover;">
+    
+  
+    <div class="card-body bg-light text-center">
+      <h2 class="card-title mb-3"><%= slide.title %></h2>
+      <p class="card-text" style="font-size: 1.2rem; line-height: 1.6;"><%= slide.text %></p>
+    </div>
+
+    
+    <div class="px-4 py-3">
+      <h4 class="mb-4 text-center">Comments</h4>
+
+      
+      <% let commentNumber = 1; %>
+      <% comments.forEach(Comment => { %>
+        <div class="border-start border-4 border-primary bg-light p-3 mb-3 rounded shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">
+              <%= commentNumber %>. <%= Comment.name %>
+            </h5>
+            <small class="text-muted">
+              <%= moment(Comment.createdAt).format('MMMM DD, YYYY') %>
+            </small>
+          </div>
+          <p class="mb-0"><%= Comment.comment %></p>
+        </div>
+        <% commentNumber++; %>
+      <% }) %>
+
+    
+      <div class="mt-5">
+        <h5 class="mb-3 text-center">Leave a Comment</h5>
+        <form action="/slides/<%= slide._id %>/comments" method="POST" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Your Email</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label for="comment" class="form-label">Your Comment</label>
+            <textarea class="form-control" id="comment" name="comment" rows="4" placeholder="Your Comment" required></textarea>
+            <div class="invalid-feedback">Please write your comment.</div>
+          </div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('layouts/footer') %>

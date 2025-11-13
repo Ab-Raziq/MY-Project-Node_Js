@@ -1,0 +1,14 @@
+<%- include('layouts/header') %>
+<body>
+    <%- include('layouts/menu') %>
+    <div class="container mt-3">
+      <h2><%= title %></h2>
+      <p>Blog Page</p>
+    </div>
+    <%blogs.forEach(function(blog){%>
+      <h2 style="color: rgb(0, 255, 229);text-align: center;"><%= blog.title %></h2>
+      <p style="color: rgb(0, 250, 50); font-size: 25px;text-align: center;"><%= blog.snippet %></p>
+    <%})%>
+
+  </body>
+</html>

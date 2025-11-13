@@ -1,0 +1,68 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+  <%- include('../layouts/menuvertical') %>
+  <div class="content mx-3">
+    <h1><%= title %></h1>
+    <% if (blog) { %>
+    <form action="/admin/blogs/edit/<%= blog._id %>" method="POST" enctype="multipart/form-data">
+      <% if (success_msg.length > 0) { %>
+        <p class="alert alert-success"><%= success_msg %></p>
+      <% } %>
+
+      <% if (error_msg.length > 0) { %>
+        <p class="alert alert-warning"><%= error_msg %></p>
+      <% } %>
+      <div class="mb-3 mt-3">
+        <label for="title">Title:</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter Title"
+          name="title"
+          id="title"
+          value="<%= oldInput.title %>">
+        <% if (errors.title) { %><small class="text-danger"><%= errors.title.msg %></small><% } %>
+      </div>
+
+      <div class="mb-3 mt-3">
+        <label for="excerpt">Excerpt:</label>
+        <textarea
+          class="form-control"
+          placeholder="Enter Excerpt"
+          name="excerpt"
+          id="excerpt"><%= oldInput.excerpt %></textarea>
+        <% if (errors.excerpt) { %><small class="text-danger"><%= errors.excerpt.msg %></small><% } %>
+      </div>
+
+      <div class="mb-3 mt-3">
+        <label for="description">Description:</label>
+        <textarea
+          class="form-control"
+          placeholder="Enter Description"
+          name="description"
+          id="description"
+          rows="5"><%= oldInput.description %></textarea>
+        <% if (errors.description) { %><small class="text-danger"><%= errors.description.msg %></small><% } %>
+      </div>
+
+      <% if (blog.image) { %>
+      <div class="mb-3 mt-3">
+        <label>Active image:</label><br>
+        <img src="/uploads/<%= blog.image %>" width="200" />
+      </div>
+      <% } %>
+
+      <div class="mb-3 mt-3">
+        <label for="image">Upload New Image:</label>
+        <input type="file" name="image" id="image" class="form-control" />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+    <% } else { %>
+      <p>Blog data not available.</p>
+    <% } %>
+  </div>
+
+</body>

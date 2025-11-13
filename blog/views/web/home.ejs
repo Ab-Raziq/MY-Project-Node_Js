@@ -1,0 +1,55 @@
+ <%- include('layouts/header') %>
+     
+     <%- include('layouts/nav') %>
+
+    <div class="container-fluid">  
+        <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+          <!-- Indicators/dots -->
+          <div class="carousel-indicators">
+            <% slides.forEach((slide, index) => { %>
+              <button type="button" data-bs-target="#demo" data-bs-slide-to="<%= index %>" class="<%= index === 0 ? 'active' : '' %>"></button>
+            <% }) %>
+          </div>
+  
+          <!-- The slideshow/carousel -->
+          <div class="carousel-inner">
+            <% slides.forEach((slide, index) => { %>
+              <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                <img src="/slide/<%= slide.image %>" class="d-block w-100" alt="<%= slide.title %>" style="height: 500px; object-fit: cover;">
+                <div class="custom-caption">
+                  <h3><a href="/slides/<%= slide._id %>" class="text-decoration-none"><%= slide.title %></a></h3>
+                  <p><%= slide.text %></p>
+                </div>
+              </div>
+            <% }) %>       
+          </div>
+  
+          <!-- Left and right controls/icons -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+      </div>
+    </div>
+
+    <div class="containerr-fluid">
+        <div class="row">
+          <% blogs.forEach(blog => { %>
+              <div class="col-lg-4">
+                <div class="info-blog">
+                  <img class="media" src="/uploads/<%= blog.image %>" alt="<%= blog.title %>">
+                  <div class="info-title">
+                    <h4><a href="/blogs/<%= blog._id %>" class="text-decoration-none"><%= blog.title %></a></h4>
+                    <p><%= blog.excerpt %></p>
+                    <span><%= moment(blog.createdAt).format('MMMM, DD YYYY') %></span>
+                  </div>
+                </div>
+              </div>
+               <% }) %>
+        </div>
+          
+    </div>
+ <%- include('layouts/footer') %>

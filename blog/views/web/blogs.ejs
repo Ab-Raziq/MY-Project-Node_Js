@@ -1,0 +1,29 @@
+ <%- include('layouts/header') %>
+     
+     <%- include('layouts/nav') %>
+    <div class="container-fluid">
+        <div class="blogs-info">
+            <div class="info">
+                <h2>Majestic Mountains: Nature's Towering Giants</h2>
+                <p>Mountains stand as timeless symbols of strength and beauty, inspiring awe and adventure in all who explore their heights.</p>
+            </div>
+        </div>
+    </div>    
+    <div class="containerr-fluid">
+        <div class="row">
+          <% blogs.forEach(blog => { %>
+              <div class="col-lg-4">
+                <div class="info-blog">
+                  <img class="media" src="/uploads/<%= blog.image %>" alt="<%= blog.title %>">
+                  <div class="info-title">
+                    <h4><a href="/blogs/<%= blog._id %>" class="text-decoration-none"><%= blog.title %></a></h4>
+                    <p><%= blog.excerpt %></p>
+                    <span><%= moment(blog.createdAt).format('MMMM, DD YYYY') %></span>
+                  </div>
+                </div>
+              </div>
+               <% }) %>
+        </div>
+          
+    </div>
+ <%- include('layouts/footer') %>

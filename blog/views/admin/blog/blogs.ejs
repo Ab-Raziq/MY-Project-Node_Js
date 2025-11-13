@@ -1,0 +1,55 @@
+<%- include('../layouts/header') %>
+<body>
+  <%- include('../layouts/menu') %>
+   <%- include('../layouts/menuvertical') %>
+  <div class="content mx-3">
+    <h2><%= title %></h2>
+    <a href="/admin/blogs/add" style="text-decoration: none;">
+      <button class="btn btn-success">Add</button>
+    </a>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Title</th>
+          <th>Excerpt</th>
+          <th>View</th>
+          <th>Image</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% let count = 1; %>
+
+        <% blogs.forEach(blog => { %>
+        <tr>
+          <td><%= count++ %></td>
+          <td><%= blog.title %></td>
+          <td><%= blog.excerpt %></td>
+          <td>
+            <a href="/blogs/<%= blog._id %>" style="text-decoration: none;">
+              <button class="btn btn-info">View</button>
+            </a>
+          </td>
+          <td><img src="/uploads/<%= blog.image %>" alt="<%= blog.title %>" width="70"/></td>
+
+          <td>
+            <a href="/admin/blogs/edit/<%= blog._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-primary">Edit</button>
+            </a>
+            <a href="/admin/blogs/delete/<%= blog._id %>"
+              style="text-decoration: none;">
+              <button class="btn btn-danger"
+                onclick="return confirm('Are You Sure Deleted?')">Delete</button>
+            </a>
+          </td>
+          
+        </tr>
+        <% }) %>
+
+      </tbody>
+    </table>
+  </div>
+</body>

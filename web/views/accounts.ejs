@@ -1,0 +1,28 @@
+<%- include('layouts/header') %>
+<body>
+  <%- include('layouts/menu') %>
+<div class="container mt-3">
+  <h2><%= title %></h2>           
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+        <% accounts.forEach(function(account) { %>
+          <tr>
+            <td><%= account.name %></td>
+            <td><%= account.email %></td>
+            <td><%= account.phone %></td>
+          </tr>
+        <% }) %>
+     
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
